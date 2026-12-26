@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#c92335">
+  <title>Dr. Care | Always here, Dr. Care</title>
+  <link rel="icon" href="dr-care-logo.webp" type="image/png" sizes="16x16 32x32">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topbar">A healthier day starts here · Shop with confidence</div>
+  <header>
+    <div class="head">
+      <a class="brand" href="#">
+        <img class="logo-img" src="dr-care-logo.webp" alt="Dr. Care logo">
+        <div><strong>Dr. Care</strong><small>Your health, our priority</small></div>
+      </a>
+      <form class="search" id="searchForm">
+        <input id="searchInput" type="search" placeholder="Search medicines, vitamins, and more..." aria-label="Search products">
+        <button type="submit">Search</button>
+      </form>
+      <div class="head-actions">
+        <button class="icon-btn" aria-label="Open shopping cart" id="openCart">🛒<span class="cart-count" id="cartCount">0</span></button>
+      </div>
+    </div>
+    <nav><div class="nav-inner">
+      <a href="#home">Home</a><a href="#categories">Categories</a><a href="#products">Shop products</a><a href="#help">Pharmacy help</a>
+    </div></nav>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Welcome to Dr. Care</div>
+        <h1>Everyday care, made easier.</h1>
+        <p>Find everyday health essentials in one convenient place. Browse our featured categories and discover products for your daily care routine.</p>
+        <button class="primary-btn" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">Explore products&nbsp; →</button>
+      </div>
+      <div class="hero-art" aria-hidden="true">✚</div>
+    </section>
+    <section class="trust" aria-label="Store information">
+      <div class="trust-item"><div class="trust-icon">✓</div><div><b>Carefully selected</b><small>Health and wellness essentials</small></div></div>
+      <div class="trust-item"><div class="trust-icon">♡</div><div><b>Here to help</b><small>Ask our pharmacy team</small></div></div>
+      <div class="trust-item"><div class="trust-icon">⌂</div><div><b>Convenient shopping</b><small>Browse anytime, anywhere</small></div></div>
+    </section>
+    <section id="categories">
+      <div class="section-head"><div><h2>Shop by category</h2><p>Find what you need more easily.</p></div></div>
+      <div class="categories">
+        <button class="category active" data-category="All"><span>🛍️</span><b>All products</b></button>
+        <button class="category" data-category="Vitamins"><span>🍊</span><b>Vitamins</b></button>
+        <button class="category" data-category="Personal Care"><span>🧴</span><b>Personal care</b></button>
+        <button class="category" data-category="First Aid"><span>🩹</span><b>First aid</b></button>
+        <button class="category" data-category="Health Essentials"><span>🩺</span><b>Health essentials</b></button>
+        <button class="category" data-category="Wellness"><span>🌿</span><b>Wellness</b></button>
+      </div>
+    </section>
+    <section id="products">
+      <div class="section-head"><div><h2>Featured products</h2><p>Explore a few items from our sample catalog.</p></div></div>
+      <div class="toolbar">
+        <div class="filters">
+          <button class="filter active" data-filter="All">All</button>
+          <button class="filter" data-filter="Popular">Popular picks</button>
+          <button class="filter" data-filter="New">New arrivals</button>
+        </div>
+        <select class="sort" id="sortSelect" aria-label="Sort products"><option value="default">Sort: Recommended</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select>
+      </div>
+      <div class="products" id="productGrid"></div>
+    </section>
+    <div class="notice"><b>Important pharmacy notice</b>This is a sample website prototype. Product names, prices, and availability are for demonstration only. Medicines that require a prescription must only be dispensed after a valid prescription is reviewed by a licensed pharmacist. Always ask a healthcare professional or pharmacist for advice about medicines.</div>
+    <section id="help">
+      <div class="section-head"><div><h2>Need a little help?</h2><p>Our pharmacy team can help you find the right information.</p></div></div>
+      <div class="trust-item"><div class="trust-icon">💬</div><div><b>Have a question about a product?</b><small>Contact the pharmacy team for product availability, proper use, and prescription requirements.</small></div></div>
+    </section>
+  </main>
+  <footer><div class="footer-inner">
+    <div><div class="brand" style="color:white"><img class="logo-img" src="dr-care-logo.webp" alt="Dr. Care logo"><div><strong style="color:white">Dr. Care</strong><small style="color:#c8c8ce">Your health, our priority</small></div></div><p>A convenient online shopping experience for everyday health and wellness essentials.</p></div>
+    <div class="footer-links"><a href="#home">Home</a><a href="#categories">Categories</a><a href="#products">Products</a><a href="#help">Contact Pharmacy</a></div>
+  </div></footer>
+  <div class="overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="cart-panel">
+      <div class="cart-head"><h2>Your shopping cart</h2><button class="close" id="closeCart" aria-label="Close cart">×</button></div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-total"><div class="total-line"><span>Subtotal</span><span id="cartTotal">₱0.00</span></div><button class="checkout" id="checkoutBtn">Continue</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+<script>
+const products = [
+ {id:1,name:"Vitamin C Supplement",category:"Vitamins",price:185,emoji:"🍊",desc:"Sample wellness product listing",tag:"POPULAR",type:"Popular"},
+ {id:2,name:"Daily Multivitamins",category:"Vitamins",price:245,emoji:"💊",desc:"Sample wellness product listing",tag:"POPULAR",type:"Popular"},
+ {id:3,name:"Gentle Hand Sanitizer",category:"Personal Care",price:79,emoji:"🧴",desc:"Everyday personal care essential",tag:"",type:"Popular"},
+ {id:4,name:"First Aid Kit",category:"First Aid",price:320,emoji:"🩹",desc:"Basic home first aid supplies",tag:"NEW",type:"New"},
+ {id:5,name:"Digital Thermometer",category:"Health Essentials",price:199,emoji:"🌡️",desc:"Sample health monitoring accessory",tag:"NEW",type:"New"},
+ {id:6,name:"Moisturizing Lotion",category:"Personal Care",price:155,emoji:"🧴",desc:"Daily skin care essential",tag:"",type:"Popular"},
+ {id:7,name:"Reusable Hot/Cold Pack",category:"First Aid",price:135,emoji:"❄️",desc:"Reusable comfort accessory",tag:"",type:"New"},
+ {id:8,name:"Herbal Tea",category:"Wellness",price:110,emoji:"🍵",desc:"Sample wellness product listing",tag:"",type:"Popular"}
+];
+let category="All",filter="All",cart={};
+const peso=n=>"₱"+n.toFixed(2);
+function renderProducts(){
+ let list=products.filter(p=>(category==="All"||p.category===category)&&(filter==="All"||p.type===filter));
+ const q=document.getElementById("searchInput").value.trim().toLowerCase();
+ if(q)list=list.filter(p=>(p.name+" "+p.category+" "+p.desc).toLowerCase().includes(q));
+ const sort=document.getElementById("sortSelect").value;
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`
+  <article class="product"><div class="product-art"><span>${p.emoji}</span>${p.tag?`<span class="product-tag">${p.tag}</span>`:""}</div>
+  <div class="product-info"><div class="product-category">${p.category}</div><h3>${p.name}</h3><div class="product-desc">${p.desc}</div>
+  <div class="product-bottom"><span class="price">${peso(p.price)}</span><button class="add" onclick="addToCart(${p.id})">＋ Add</button></div></div></article>`).join(""):`<p style="grid-column:1/-1;text-align:center;color:#777;padding:35px">No matching products found.</p>`;
+}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();showToast("Added to your cart");}
+function updateCart(){
+ const count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById("cartCount").textContent=count;
+ const items=products.filter(p=>cart[p.id]);
+ document.getElementById("cartItems").innerHTML=items.length?items.map(p=>`<div class="cart-row"><div class="cart-emoji">${p.emoji}</div><div class="cart-row-info"><b>${p.name}</b><small>${peso(p.price)} each</small></div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${cart[p.id]}</span><button onclick="changeQty(${p.id},1)">+</button></div></div>`).join(""):`<div class="empty"><span>🛒</span>Your cart is empty.<br>Browse products to get started.</div>`;
+ const total=items.reduce((sum,p)=>sum+p.price*cart[p.id],0);document.getElementById("cartTotal").textContent=peso(total);
+}
+function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];updateCart();}
+function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800);}
+function openCart(){document.getElementById("cartOverlay").classList.add("show")}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("show")}
+document.querySelectorAll(".category").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.category;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===b));renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth"});}));
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts();}));
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth"});});
+document.getElementById("searchInput").addEventListener("input",renderProducts);
+document.getElementById("sortSelect").addEventListener("change",renderProducts);
+document.getElementById("openCart").addEventListener("click",openCart);document.getElementById("closeCart").addEventListener("click",closeCart);
+document.getElementById("cartOverlay").addEventListener("click",e=>{if(e.target.id==="cartOverlay")closeCart();});
+document.getElementById("checkoutBtn").addEventListener("click",()=>showToast("Demo only — online checkout is not connected."));
+renderProducts();updateCart();
+</script>
+</body>
+</html>
+
